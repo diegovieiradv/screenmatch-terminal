@@ -1,59 +1,26 @@
-# Screenmatch (CLI)
+# ScreenMatch no terminal
 
-Aplicacao console para busca e analise de series de TV usando a OMDb API.
+Exercício da Alura para consultar séries na OMDb e praticar consumo HTTP, leitura de JSON e processamento de coleções em Java. Esta versão roda no terminal: não tem interface web, rotas REST nem banco de dados.
 
-## Descricao
+## O que faz
 
-Projeto de linha de comando que consome a OMDb API para buscar dados de series, exibir informacoes detalhadas e permitir busca por episodios.
+1. Pede o título de uma série e consulta sua ficha na OMDb.
+2. Busca as temporadas informadas pela API e lista os títulos dos episódios.
+3. Exclui notas `N/A` da listagem das cinco maiores avaliações, ordenadas pelo texto da nota na versão atual.
+4. Procura o primeiro episódio cujo título contém o trecho digitado, sem diferenciar maiúsculas de minúsculas, e informa a temporada.
 
-## Funcionalidades
+Os cálculos de média por temporada e os filtros por data estão comentados. Embora o prompt mencione filmes, o fluxo depende de temporadas e foi estruturado para séries.
 
-- Busca de series por nome na OMDb API
-- Exibicao de dados (titulo, temporadas, avaliacao)
-- Listagem de episodios por temporada
-- Top 5 episodios melhor avaliados
-- Busca por titulo de episodio
-- Analise de notas por temporada
+## Tecnologias e execução
 
-## Tecnologias
+Java 17, Spring Boot 3.5.8 (`CommandLineRunner`), Maven Wrapper, `HttpClient` e Jackson. O ponto de entrada é [ScreenmatchApplication.java](src/main/java/br/com/alura/screenmatch/ScreenmatchApplication.java).
 
-- **Linguagem:** Java 17
-- **Framework:** Spring Boot 3.5.8 (CommandLineRunner)
-- **HTTP Client:** `java.net.http.HttpClient`
-- **JSON:** Jackson Databind
-- **API:** OMDb API
-- **Build:** Maven
-
-## Como Rodar
+Em um ambiente de estudo com JDK 17, integração OMDb configurada com credencial própria e acesso à internet:
 
 ```bash
-# Execute
 ./mvnw spring-boot:run
-
-# Ou build
-./mvnw clean package
-java -jar target/screenmatch-0.0.1-SNAPSHOT.jar
 ```
 
-**Nota:** Necessita conexao com internet para acessar a OMDb API.
+No Windows, use `mvnw.cmd spring-boot:run`. A configuração atual da OMDb fica no código; não reutilize credenciais versionadas. Para experimentar o fluxo, digite uma série que tenha temporadas e, depois, um trecho de um episódio.
 
-## Estrutura
-
-```
-src/main/java/.../
-├── ScreenmatchApplication.java  # Entry point
-├── principal/
-│   └── Principal.java           # Menu e logica
-├── model/
-│   ├── DadosSerie.java          # Record: dados da serie
-│   ├── DadosTemporada.java      # Record: dados da temporada
-│   ├── DadosEpisodios.java      # Record: dados do episodio
-│   └── Episodio.java            # Objeto rico de episodio
-└── service/
-    ├── ConsumoApi.java          # HTTP client
-    └── ConverteDados.java       # JSON para objeto
-```
-
-## Licenca
-
-MIT License - Diego Vieira
+Para comparar com a evolução do exercício, veja a [API com persistência](https://github.com/diegovieiradv/project-java-screenmatch-com-jpa).
