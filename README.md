@@ -23,4 +23,4 @@ Em um ambiente de estudo com JDK 17, integração OMDb configurada com credencia
 
 No Windows, use `mvnw.cmd spring-boot:run`. A configuração atual da OMDb fica no código; não reutilize credenciais versionadas. Para experimentar o fluxo, digite uma série que tenha temporadas e, depois, um trecho de um episódio.
 
-Para comparar com a evolução do exercício, veja a [API com persistência](https://github.com/diegovieiradv/project-java-screenmatch-com-jpa).
+Para comparar com a evolução do exercício, veja a [API com persistência](https://github.com/diegovieiradv/screenmatch-jpa).
